@@ -1,0 +1,15 @@
+{
+  "skydive-fast": {
+    "PreInvocation": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bin\\agy-skydive-hook.exe",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

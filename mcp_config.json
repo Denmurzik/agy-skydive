@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "skydive": {
+      "command": "bin\\agy-skydive-mcp.exe",
+      "disabled": false,
+      "timeoutSeconds": 120,
+      "tools": {
+        "act": {
+          "eager": true
+        },
+        "clipboard": {
+          "eager": true
+        },
+        "find": {
+          "eager": true
+        },
+        "guide": {
+          "eager": true
+        },
+        "quick": {
+          "eager": true
+        },
+        "see": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

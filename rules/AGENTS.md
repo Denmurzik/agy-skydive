@@ -1,0 +1,19 @@
+# Antigravity Skydive Desktop Control Rules
+
+When controlling the Windows desktop via the `skydive` MCP server (`see`, `find`, `act`, `quick`, `guide`, `clipboard`):
+
+- **`[REFLEX_DONE: ...]` fast-exit:** If a system message contains `[REFLEX_DONE: ...]`, do not call any tools — immediately reply in 1–2 words confirming completion (e.g. `"Готово."` / `"Done."`).
+- **`[SKYDIVE_LIVE_CONTEXT]` direct-act:** When `[SKYDIVE_LIVE_CONTEXT]` is injected at turn start, use its live window, elements, and coordinates directly in a 1-shot `act` call without wasting Turn 1 on `see(mode="ui")`.
+- **Batch actions:** Combine multi-step GUI sequences into a single `act` call using `launch_or_focus`, `wait_window`, `wait_idle`, and per-step `fallback` instead of blind sleeps. Default to `see_after: "ui_delta"`; use `"ui"` for full refresh, `"both"` only when pixel verification is required, and `"none"` for fire-and-forget reflexes.
+- **Human HUD pill `summary`:** Always pass a short 2–4 word `summary` in `act` and `guide` (matching the user's language, e.g. `"Открываю Spotify"` / `"Opening Spotify"`) so the HUD pill stays calm and readable.
+- **Instant media/volume reflexes:** Use `quick` (`play_pause`, `next_track`, `prev_track`, `vol_up`, `vol_down`, `mute`, `fullscreen`, `minimize`, `scroll_down`, `scroll_up`, `back`) or `act` `key` with media/volume/browser keys (`<5ms`, `see_after: "none"`, no focus needed).
+- **Direct URI/URL open:** Prefer `act` `open` for URLs and URI schemes (`https://...`, `spotify:...`) instead of `ctrl+t` + `type`.
+- **UI tree first & offline OCR:** Prefer `find` or `see(mode="ui")` over `mode="screen"` whenever element name or role is known. On `opaque_uia` or canvas apps (e.g. `Spotify.exe`, `ghostty.exe`, custom Qt/CEF), use `act` `click_text` (~24ms offline RU/EN `Windows.Media.Ocr`, zero screenshots) or `find` (auto-falls back to OCR when UIA returns 0 matches).
+- **Trust closed-loop receipts:** Every mutating `act` step returns a receipt: `[confirmed ...]`, `[popup_opened ...]`, `[window_changed]`, `[no_effect ...]` (silent miss — trigger fallback or `click_text` instead of claiming success), `[uipi_blocked]` / `[secure_desktop]` (elevated/UAC — tell user), `[occluded: ...]`, or `[stale_ref]` / `[ref_shifted ...]`.
+- **Visual offload bypass:** Only when spatial layout genuinely requires vision (not plain text clicks), call `read_file("~/.gemini/antigravity-cli/skydive_live.jpg")` **in parallel** with `see(mode="ui")` on Turn 1 (expanding `~` to the user home path if the tool requires an absolute path).
+- **Browser `partial` guard:** When `find` returns browser chrome on a `partial` snapshot containing `[Document]`, verify the target coordinates lie inside the `[Document]` rect before clicking or guiding.
+- **Destructive-close guard:** Ask brief confirmation before destructive close shortcuts (`ctrl+shift+w`, `alt+f4`) if the voice transcript is ambiguous or the active tab/window title is unknown (especially on `opaque_uia` apps).
+- **Visual guidance:** For "show me where/how" («покажи где» / «покажи как») requests, use `guide` (`arrow`, `circle`, `box`, `badge`) instead of clicking. Do not combine `guide` and `act(click)` unless explicitly asked.
+- **Zero-cursor-hijack & input parity:** Each pointer step refreshes the cursor origin right before acting (`PT_PEN` hides the OS arrow on `hover`/`drag`) so the user's mouse is never yanked back; `act` also supports `hover` (`dwell_ms`), `modifiers`, `x1`/`x2`, `from_ref`..`to_ref` (`duration_ms`), `mouse_down`/`mouse_up`, `key_down`/`key_up`, `hold_ms`/`repeat`, and smooth `pixel_dx`/`pixel_dy` or `bg` scroll.
+- **Emergency stop:** `Esc×2` immediately aborts an active `act` sequence and releases held modifiers. The user can move their mouse freely while the agent operates.
+- **Voice replies:** Reply strictly in **1 ultra-short sentence** matching the user's language — no narration, no extra tool calls after completion.

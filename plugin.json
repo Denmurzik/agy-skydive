@@ -1,0 +1,29 @@
+{
+  "name": "agy-skydive",
+  "displayName": "Antigravity Skydive",
+  "version": "0.1.0",
+  "description": "Open-source ChatGPT Skydive alternative for Google Antigravity on Windows — native Rust MCP server, voice-reactive Antigravity cloud HUD, zero-cursor-hijack AI pointer, offline RU/EN OCR, and <15ms voice reflexes.",
+  "logo": "assets/logo.svg",
+  "category": "Desktop Automation",
+  "keywords": [
+    "skydive",
+    "computer-use",
+    "voice",
+    "windows",
+    "mcp",
+    "overlay",
+    "ocr"
+  ],
+  "author": {
+    "name": "Denmurzik",
+    "url": "https://github.com/Denmurzik"
+  },
+  "homepage": "https://github.com/Denmurzik/agy-skydive",
+  "repository": "https://github.com/Denmurzik/agy-skydive",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "Show me where the settings button is on screen",
+    "Open Spotify and skip to the next track",
+    "Find and click the Export button in the active window"
+  ]
+}
